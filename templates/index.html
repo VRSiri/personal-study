@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Study Planner</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>AI Personal Study Planner</h1>
+
+<div class="container">
+<form method="POST">
+
+    <h3>Enter Subjects (comma separated)</h3>
+    <input type="text" name="subjects" required
+    placeholder="Math, Physics, Java, DBMS">
+
+    <h3>Enter Exam Date</h3>
+    <input type="date" name="examDate" required>
+
+    <h3>Enter Study Start Time</h3>
+    <input type="time" name="startTime" required>
+
+    <h3>Enter Study End Time</h3>
+    <input type="time" name="endTime" required>
+
+    <button type="submit">Generate AI Plan</button>
+
+</form>
+
+{% if plan %}
+<h2>Your AI Study Schedule</h2>
+<ul>
+{% for day in plan %}
+<li>{{ day }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+</div>
+</body>
+</html>
